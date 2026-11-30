@@ -705,9 +705,9 @@ final class DefaultCamera: NSObject, Camera {
   func captureToFile(completion: @escaping (Result<String, any Error>) -> Void) {
     var settings = AVCapturePhotoSettings()
 
-    if mediaSettings.resolutionPreset == .max {
-      settings.isHighResolutionPhotoEnabled = true
-    }
+    // Keep preview and analysis at the configured preset while requesting a
+    // high-resolution still image for every capture.
+    settings.isHighResolutionPhotoEnabled = true
 
     let fileExtension: String
 
